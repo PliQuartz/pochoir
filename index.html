@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f5ec">
+  <meta name="description" content="Comparez deux exports de traceur à plume. Pochoir coupe les hachures cachées par un clipPath SVG avant le passage dans vpype.">
+  <title>Pochoir · Le feu du large</title>
+  <link rel="stylesheet" href="carte.css">
+  <script defer src="carte.js"></script>
+</head>
+<body>
+<a href="#essai" class="saut"><span lang="fr">Aller à la comparaison</span><span lang="en">Skip to comparison</span></a>
+<header>
+  <div class="marque">
+    <svg viewBox="0 0 52 52" aria-hidden="true" width="45" height="45">
+      <path d="M16 4H36M9 9H43M5 14H47M3 19H34M2 24H16" stroke="#ce4327" stroke-width="3"/>
+      <path d="M2 29H50M4 34H48" stroke="#007770" stroke-width="3"/>
+      <path d="M7 39H45M12 44H40M18 49H34" stroke="currentColor" stroke-width="3"/>
+    </svg>
+    Pochoir
+  </div>
+  <nav aria-label="Navigation">
+    <a class="page" href="https://github.com/PliQuartz/pochoir">GitHub <span aria-hidden="true">↗</span></a>
+    <div class="langues dynamique" role="group" aria-label="Langue · Language">
+      <button type="button" lang="fr" data-lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="ouverture" aria-labelledby="titre">
+    <div class="intro">
+      <p class="chapeau"><span lang="fr">Traceur à plume</span><span lang="en">Pen plotter</span> &nbsp; / &nbsp; SVG</p>
+      <h1 id="titre"><span lang="fr">Gardez le<br>faisceau <em>blanc.</em></span><span lang="en">Keep the<br>beam <em>clear.</em></span></h1>
+      <p class="resume" lang="fr">À l’écran, un <code>clipPath</code> cache les hachures. À l’import dans vpype, elles traversent le faisceau. Pochoir coupe les traits dans une copie du SVG avant l’import.</p>
+      <p class="resume" lang="en">A <code>clipPath</code> hides hatch lines on screen. Import the SVG into vpype and they run through the beam. Pochoir trims the lines in a copy of the SVG before import.</p>
+    </div>
+    <figure id="essai" tabindex="-1">
+      <div class="fiche">
+        <strong><span lang="fr">Le feu du large</span><span lang="en">Offshore Light</span></strong>
+        <small>180 × 120 mm</small>
+        <span class="encres" aria-hidden="true"></span>
+      </div>
+      <div class="feuille">
+        <div class="papier">
+          <div class="vue apres"><img src="comparaison.svg" alt="" draggable="false"></div>
+          <div class="vue avant"><img src="comparaison.svg" alt="" draggable="false"></div>
+          <div class="curseur dynamique" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="20" fill="currentColor" stroke="white" stroke-width="2"/>
+              <path d="m18 16-6 6 6 6m8-12 6 6-6 6" stroke="white" stroke-width="2.5" fill="none"/>
+            </svg>
+          </div>
+          <input class="dynamique" id="partage" type="range" min="0" max="100" value="46" aria-label="Part du transfert direct à gauche" aria-describedby="geste resultat">
+        </div>
+      </div>
+      <div class="commandes dynamique" role="group" aria-label="Vue du phare" id="vues">
+        <button data-vue="100" aria-pressed="false"><span class="pastille" aria-hidden="true"></span>Direct</button>
+        <button data-vue="46" aria-pressed="true"><span lang="fr">Comparer</span><span lang="en">Compare</span></button>
+        <button data-vue="0" aria-pressed="false"><span class="pastille" aria-hidden="true"></span>Pochoir</button>
+      </div>
+      <figcaption>
+        <span id="geste" class="dynamique"><span lang="fr">Déplacez la séparation ou utilisez les flèches du clavier.</span><span lang="en">Drag the divider or use the arrow keys.</span></span>
+        <span id="resultat" class="lecteur"><span lang="fr">À gauche, les hachures traversent le phare et le voilier. À droite, la découpe dégage le faisceau et les deux voiles.</span><span lang="en">On the left, lines run through the lighthouse and the boat. On the right, trimming reveals a white beam and both sails.</span></span>
+        <a href="comparaison.svg"><span lang="fr">Côte à côte ↗</span><span lang="en">Side by side ↗</span></a>
+      </figcaption>
+    </figure>
+    <div class="obtenir">
+      <div class="actions">
+        <a class="action" href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.0/pochoir-1.0.0.zip">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
+          <span lang="fr">Télécharger le ZIP</span><span lang="en">Download ZIP</span>
+        </a>
+        <a href="#python"><span lang="fr">Mode d’emploi ↓</span><span lang="en">How to run ↓</span></a>
+      </div>
+      <p class="sous"><span lang="fr">v1.0.0 · En local avec Python 3.12 ou 3.13</span><span lang="en">v1.0.0 · Runs locally with Python 3.12 or 3.13</span></p>
+    </div>
+    <noscript><p>JavaScript désactivé. <a href="comparaison.svg">Voir les deux vues entières</a>. <a lang="en" href="https://github.com/PliQuartz/pochoir#readme">English guide</a></p></noscript>
+  </section>
+  <section class="mesures" aria-labelledby="mesure">
+    <div>
+      <h2 id="mesure"><span lang="fr">Deux exports du même phare</span><span lang="en">Two exports of one lighthouse</span></h2>
+      <p lang="fr">Longueurs mesurées dans les SVG réécrits par vpype 1.15.0, hors déplacements plume levée. La découpe crée plus de traits séparés. Le temps de tracé dépend de la machine.</p>
+      <p lang="en">Line lengths measured in SVG files written by vpype 1.15.0, excluding pen-up travel. Trimming creates more separate strokes. Plot time depends on the machine.</p>
+    </div>
+    <dl>
+      <div><dt><span lang="fr">Transfert direct</span><span lang="en">Direct import</span></dt><dd><span lang="fr">31,43</span><span lang="en">31.43</span> <small>m</small></dd></div>
+      <div><dt><span lang="fr">Avec Pochoir</span><span lang="en">With Pochoir</span></dt><dd><span lang="fr">13,32</span><span lang="en">13.32</span> <small>m</small></dd></div>
+    </dl>
+  </section>
+  <section class="regle" aria-labelledby="une">
+    <div>
+      <p class="chapeau"><span lang="fr">Essai à une plume</span><span lang="en">Single-pen test</span></p>
+      <h2 id="une"><span lang="fr">Le centre reste-t-il blanc&nbsp;?</span><span lang="en">Does the line cross the frame?</span></h2>
+      <p lang="fr">Les deux contours tournent dans le même sens. Seule la règle <code>clip-rule</code> change. Avec <b>evenodd</b>, la plume se lève au milieu. Avec <b>nonzero</b>, le centre fait partie du dessin.</p>
+      <p lang="en">Both outlines run in the same direction. Only <code>clip-rule</code> changes. With <b>evenodd</b>, the pen lifts in the middle. With <b>nonzero</b>, the centre is part of the drawing.</p>
+      <div id="regles" class="dynamique" role="group" aria-label="clip-rule">
+        <button data-regle="evenodd" aria-pressed="true">evenodd</button>
+        <button data-regle="nonzero" aria-pressed="false">nonzero</button>
+      </div>
+    </div>
+    <figure>
+      <svg id="cadre" viewBox="0 0 360 183" aria-hidden="true">
+        <defs>
+          <clipPath id="contours"><path id="limite" clip-rule="evenodd" d="M12 8 H108 V72 H12 Z M44 24 H76 V56 H44 Z"/></clipPath>
+        </defs>
+        <g fill="#133755" font-family="monospace" font-size="13">
+          <text x="12" y="20">Direct</text><text x="348" y="20" text-anchor="end">4 – 116 mm</text>
+          <path stroke="#cc4326" stroke-width="4" d="M12 32H348"/>
+          <text x="12" y="65">Pochoir</text><text x="348" y="65" text-anchor="end" id="detail">12 – 44 / 76 – 108 mm</text>
+        </g>
+        <g transform="translate(0 70) scale(3 1.4)">
+          <path id="surface" d="M12 8 H108 V72 H12 Z M44 24 H76 V56 H44 Z" fill-rule="evenodd" fill="#d5ede8" stroke="#467370" stroke-width="0.6" stroke-dasharray="1.5 1.5"/>
+          <path d="M4 40H116" stroke="#005d60" stroke-width="3.2" fill="none" clip-path="url(#contours)"/>
+        </g>
+      </svg>
+      <figcaption>
+        <span role="status" id="intervalle" aria-atomic="true"><span lang="fr">De 4 à 116 mm en direct. Après découpe, deux traits de 32 mm séparés par 32 mm de blanc.</span><span lang="en">Direct from 4 to 116 mm. After trimming, two 32 mm strokes with a 32 mm gap.</span></span>
+        <a id="dessin" href="exemples/reserve.svg">reserve.svg ↗</a>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="guide" id="python" tabindex="-1" aria-labelledby="depart">
+    <p class="chapeau"><span lang="fr">Python 3.12 ou 3.13</span><span lang="en">Python 3.12 or 3.13</span></p>
+    <h2 id="depart"><span lang="fr">Tracez votre propre carte.</span><span lang="en">Plot your own postcard.</span></h2>
+    <p lang="fr">Cette page compare des exemples enregistrés. Pour convertir un fichier, décompressez le <a href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.0/pochoir-1.0.0.zip">ZIP</a>. Dans le dossier de <code>pochoir.py</code>, choisissez un nom libre et lancez cette commande.</p>
+    <p lang="en">This page compares saved examples. To convert a file, extract the <a href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.0/pochoir-1.0.0.zip">ZIP</a>. In the folder containing <code>pochoir.py</code>, choose an unused output name and run this command.</p>
+    <pre><code>python -B pochoir.py exemples/le-feu-du-large.svg ma-carte.svg</code></pre>
+    <p lang="fr">Après un code de sortie <strong>0</strong>, comparez <code>ma-carte.svg</code> à la <a href="exemples/le-feu-du-large-traits.svg">carte au trait</a>. Vous devez retrouver 844 traits sur trois calques. En cas de refus, arrêtez-vous. Un fichier déjà présent reste l’ancienne copie.</p>
+    <p lang="en">After exit code <strong>0</strong>, compare <code>ma-carte.svg</code> with the <a href="exemples/le-feu-du-large-traits.svg">trimmed artwork</a>. Expect 844 strokes on three layers. If the command fails, stop. Any existing file is still the old copy.</p>
+    <details>
+      <summary><span lang="fr">Quelles sont les limites du tracé&nbsp;?</span><span lang="en">Which drawings work?</span></summary>
+      <p lang="fr">Travaillez sur une copie autorisée de 4 Mio maximum avec des traits rectilignes et des découpes locales. Les transformations, les clones et les courbes dessinées sont refusés. Numérotez les plumes dans l’ordre et vérifiez chaque calque. La coupe suit l’axe de la plume. L’encre peut dépasser. Aucun essai sur machine.</p>
+      <p lang="en">Use a copy you have permission to edit, up to 4 MiB, with straight strokes and local clipping paths. Transforms, clones and drawn curves are rejected. Number the pens in order and check each layer. Trimming follows pen centrelines. Ink may extend beyond the cut. No hardware tests yet.</p>
+      <p lang="fr">Gardez vos fichiers privés. Les libellés du dessin peuvent subsister. Utilisez aussi un nom libre avec <code>vpype write</code>. Il peut écraser un fichier et conserver la commande dans les métadonnées.</p>
+      <p lang="en">Keep your files private. Drawing labels may remain. Use a fresh name with <code>vpype write</code> too. It can overwrite a file and store the command in the metadata.</p>
+    </details>
+    <div class="liens">
+      <a href="exemples/le-feu-du-large.svg"><span lang="fr">SVG original</span><span lang="en">Original SVG</span> ↗</a>
+      <a href="https://github.com/PliQuartz/pochoir#readme"><span lang="fr">Guide complet</span><span lang="en">Full guide</span> ↗</a>
+      <a href="https://github.com/PliQuartz/pochoir/issues"><span lang="fr">Signaler un écart</span><span lang="en">Report a mismatch</span> ↗</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://pliquartz.github.io/">PliQuartz</a>
+  <span>Pochoir 1.0.0 &nbsp; / &nbsp; <a href="https://github.com/PliQuartz/pochoir/blob/v1.0.0/LICENSE">MIT</a></span>
+</footer>
+</body>
+</html>
