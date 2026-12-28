@@ -58,17 +58,27 @@
     clip();
   }
 
+  function current() {
+    return { pochoir: { rule, part: slider.valueAsNumber } };
+  }
+  // Some browsers have already copied the history entry by pagehide.
+  function remember() {
+    try { history.replaceState(current(), ""); } catch { /* Local history may be read-only. */ }
+  }
   slider.addEventListener("input", compare);
+  slider.addEventListener("change", remember);
   for (const button of views) {
     button.addEventListener("click", () => {
       slider.value = button.dataset.vue;
       compare();
+      remember();
     });
   }
   for (const button of rules) {
     button.addEventListener("click", () => {
       rule = button.dataset.regle;
       clip();
+      remember();
     });
   }
 
@@ -92,7 +102,7 @@
   for (const button of languages) {
     button.addEventListener("click", () => {
       translate(button.dataset.lang);
-      history.replaceState(null, "", url(root.lang, read().target));
+      try { history.replaceState(current(), "", url(root.lang, read().target)); } catch { /* Keep the visible language. */ }
     });
   }
   for (const anchor of document.querySelectorAll('a[href^="#"]')) {
@@ -102,11 +112,35 @@
       event.preventDefault();
       const to = url(root.lang, target);
       // Update focus once. A second jump on hashchange can undo a quick Tab.
-      if (location.hash !== to) history.pushState(null, "", to);
+      if (location.hash !== to) {
+        try { history.pushState(current(), "", to); }
+        catch { location.hash = to; return; }
+      }
       show();
     });
   }
-  window.addEventListener("hashchange", show);
+  function restore(saved) {
+    if (!saved || !["nonzero", "evenodd"].includes(saved.rule)
+        || !Number.isInteger(saved.part) || saved.part < 0 || saved.part > 100) return;
+    rule = saved.rule;
+    slider.valueAsNumber = saved.part;
+    clip();
+    compare();
+  }
+  // A section can also come back without a new document or a pageshow.
+  window.addEventListener("popstate", event => restore(event.state?.pochoir));
+  window.addEventListener("hashchange", () => {
+    show();
+    if (!history.state?.pochoir) remember();
+  });
+  window.addEventListener("pagehide", remember);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) return;
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+      restore(history.state?.pochoir);
+    } else remember();
+    compare();
+  });
   root.classList.add("js");
   show();
 })();

@@ -1,6 +1,6 @@
 # Pochoir
 
-[**Comparer les tracés**](https://pliquartz.github.io/pochoir/) · [**English demo**](https://pliquartz.github.io/pochoir/#en) · [**ZIP 1.0.0**](https://github.com/PliQuartz/pochoir/releases/download/v1.0.0/pochoir-1.0.0.zip) · [English guide](#clip-a-line-before-plotting) · [MIT](LICENSE)
+[**Comparer les tracés**](https://pliquartz.github.io/pochoir/) · [**English demo**](https://pliquartz.github.io/pochoir/#en) · [**ZIP 1.0.1**](https://github.com/PliQuartz/pochoir/releases/download/v1.0.1/pochoir-1.0.1.zip) · [English guide](#clip-a-line-before-plotting) · [MIT](LICENSE)
 
 **Coupez les hachures d’un SVG avant de l’envoyer à un traceur à plume.** Pochoir utilise la bibliothèque standard de Python. Il fonctionne hors ligne.
 
@@ -11,6 +11,10 @@ Un `clipPath` cache des portions de traits à l’écran. Lors du passage dans v
 ![Deux exports réels de la même carte. À gauche, les hachures débordent du soleil et des rochers. À droite, les trois encres dessinent le phare et le voilier.](comparaison.svg)
 
 [Voir la carte originale](exemples/le-feu-du-large.svg) · [Ouvrir la version au trait](exemples/le-feu-du-large-traits.svg) · [Agrandir la comparaison](comparaison.svg)
+
+**Retour au phare · 1.0.1.** Le curseur, la séparation et la description reprennent la même position. Le pourcentage et la règle de découpe peuvent rester dans cette entrée de l’historique du navigateur. Aucun réglage ajouté au lien partagé.
+
+**Back to the lighthouse · 1.0.1.** The slider, divider and description agree after Back. The percentage and clipping rule can stay in this browser history entry. Shared links contain neither setting.
 
 ## Essayer sans traceur
 

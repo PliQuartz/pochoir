@@ -54,7 +54,7 @@
               <path d="m18 16-6 6 6 6m8-12 6 6-6 6" stroke="white" stroke-width="2.5" fill="none"/>
             </svg>
           </div>
-          <input class="dynamique" id="partage" type="range" min="0" max="100" value="46" aria-label="Part du transfert direct à gauche" aria-describedby="geste resultat">
+          <input class="dynamique" id="partage" autocomplete="off" type="range" min="0" max="100" value="46" aria-label="Part du transfert direct à gauche" aria-describedby="geste resultat">
         </div>
       </div>
       <div class="commandes dynamique" role="group" aria-label="Vue du phare" id="vues">
@@ -70,13 +70,13 @@
     </figure>
     <div class="obtenir">
       <div class="actions">
-        <a class="action" href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.0/pochoir-1.0.0.zip">
+        <a class="action" href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.1/pochoir-1.0.1.zip">
           <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
           <span lang="fr">Télécharger le ZIP</span><span lang="en">Download ZIP</span>
         </a>
         <a href="#python"><span lang="fr">Mode d’emploi ↓</span><span lang="en">How to run ↓</span></a>
       </div>
-      <p class="sous"><span lang="fr">v1.0.0 · En local avec Python 3.12 ou 3.13</span><span lang="en">v1.0.0 · Runs locally with Python 3.12 or 3.13</span></p>
+      <p class="sous"><span lang="fr">v1.0.1 · En local avec Python 3.12 ou 3.13</span><span lang="en">v1.0.1 · Runs locally with Python 3.12 or 3.13</span></p>
     </div>
     <noscript><p>JavaScript désactivé. <a href="comparaison.svg">Voir les deux vues entières</a>. <a lang="en" href="https://github.com/PliQuartz/pochoir#readme">English guide</a></p></noscript>
   </section>
@@ -126,8 +126,8 @@
   <section class="guide" id="python" tabindex="-1" aria-labelledby="depart">
     <p class="chapeau"><span lang="fr">Python 3.12 ou 3.13</span><span lang="en">Python 3.12 or 3.13</span></p>
     <h2 id="depart"><span lang="fr">Tracez votre propre carte.</span><span lang="en">Plot your own postcard.</span></h2>
-    <p lang="fr">Cette page compare des exemples enregistrés. Pour convertir un fichier, décompressez le <a href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.0/pochoir-1.0.0.zip">ZIP</a>. Dans le dossier de <code>pochoir.py</code>, choisissez un nom libre et lancez cette commande.</p>
-    <p lang="en">This page compares saved examples. To convert a file, extract the <a href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.0/pochoir-1.0.0.zip">ZIP</a>. In the folder containing <code>pochoir.py</code>, choose an unused output name and run this command.</p>
+    <p lang="fr">Cette page compare des exemples enregistrés. Pour convertir un fichier, décompressez le <a href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.1/pochoir-1.0.1.zip">ZIP</a>. Dans le dossier de <code>pochoir.py</code>, choisissez un nom libre et lancez cette commande.</p>
+    <p lang="en">This page compares saved examples. To convert a file, extract the <a href="https://github.com/PliQuartz/pochoir/releases/download/v1.0.1/pochoir-1.0.1.zip">ZIP</a>. In the folder containing <code>pochoir.py</code>, choose an unused output name and run this command.</p>
     <pre><code>python -B pochoir.py exemples/le-feu-du-large.svg ma-carte.svg</code></pre>
     <p lang="fr">Après un code de sortie <strong>0</strong>, comparez <code>ma-carte.svg</code> à la <a href="exemples/le-feu-du-large-traits.svg">carte au trait</a>. Vous devez retrouver 844 traits sur trois calques. En cas de refus, arrêtez-vous. Un fichier déjà présent reste l’ancienne copie.</p>
     <p lang="en">After exit code <strong>0</strong>, compare <code>ma-carte.svg</code> with the <a href="exemples/le-feu-du-large-traits.svg">trimmed artwork</a>. Expect 844 strokes on three layers. If the command fails, stop. Any existing file is still the old copy.</p>
@@ -147,7 +147,7 @@
 </main>
 <footer>
   <a href="https://pliquartz.github.io/">PliQuartz</a>
-  <span>Pochoir 1.0.0 &nbsp; / &nbsp; <a href="https://github.com/PliQuartz/pochoir/blob/v1.0.0/LICENSE">MIT</a></span>
+  <span>Pochoir 1.0.1 &nbsp; / &nbsp; <a href="https://github.com/PliQuartz/pochoir/blob/v1.0.1/LICENSE">MIT</a></span>
 </footer>
 </body>
 </html>
