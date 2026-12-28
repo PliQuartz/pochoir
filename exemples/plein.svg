@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="80mm" viewBox="0 0 120 80">
+  <title>Une ligne à travers deux contours de même sens</title>
+  <defs>
+    <clipPath id="cadre" clipPathUnits="userSpaceOnUse">
+      <path clip-rule="nonzero" d="M12 8 H108 V72 H12 Z M44 24 H76 V56 H44 Z"/>
+    </clipPath>
+  </defs>
+  <g id="plume1" fill="none" stroke="#19566B" stroke-width="0.6" clip-path="url(#cadre)">
+    <path d="M4 40 H116"/>
+  </g>
+</svg>
